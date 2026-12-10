@@ -423,7 +423,7 @@ function initMascotWidget() {
     bookingState.slot = '';
     appendMessage(
       'bot',
-      'Hey! I’m the WebQuill demo bot. Want to see how I handle customers for local businesses?'
+      'Hey! I’m Quill. Want to see how I handle customers for local businesses?'
     );
     showMainMenu();
   }
