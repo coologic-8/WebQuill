@@ -297,7 +297,9 @@ h1, h2, h3, h4 {
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.is-active,
+.nav-links a[aria-current="page"] {
   color: var(--accent-vermilion-ink);
   border-bottom-color: var(--accent-vermilion-ink);
 }
@@ -311,7 +313,8 @@ h1, h2, h3, h4 {
   box-shadow: 3px 3px 0 var(--ink-navy);
 }
 
-.nav-links a.nav-cta:hover {
+.nav-links a.nav-cta:hover,
+.nav-links a.nav-cta[aria-current="page"] {
   background: var(--accent-vermilion-ink);
   color: #ffffff;
   border-bottom-color: var(--border-ink);
@@ -1800,7 +1803,11 @@ h1, h2, h3, h4 {
   }
 
   .portfolio-grid,
+  .portfolio-grid--teaser,
   .services-grid,
+  .automation-cards,
+  .chatbot-showcase-grid,
+  .contact-grid,
   .tech-grid,
   .process-grid,
   .industries-grid,
@@ -1810,9 +1817,11 @@ h1, h2, h3, h4 {
   }
 
   .poster-panel,
+  .page-hero-card,
   .why-poster,
-  .contact-poster {
-    padding: 36px 20px;
+  .contact-poster,
+  .inquiry-card {
+    padding: 32px 20px;
   }
 
   .mascot-widget {
@@ -1828,6 +1837,227 @@ h1, h2, h3, h4 {
     width: 40px;
     height: 40px;
   }
+}
+
+/* ═══════════════════ MULTI-PAGE SUBPAGE HERO & LAYOUTS ═══════════════════ */
+.page-hero {
+  padding: 56px 0 40px;
+  border-bottom: var(--border-width) dashed var(--border-ink);
+}
+
+.page-hero-card {
+  background: var(--bg-paper-alt);
+  border: var(--border-heavy) solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+  padding: 40px 36px;
+  position: relative;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.breadcrumb a {
+  color: var(--accent-vermilion-ink);
+  text-decoration: underline;
+}
+
+.page-hero-title {
+  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+
+.page-hero-sub {
+  font-size: 1.08rem;
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+.page-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.portfolio-grid--teaser {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.section-cta-row {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.service-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.service-card-actions .service-demo-btn {
+  margin-top: 0;
+}
+
+.automation-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.chatbot-showcase-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.chat-preview-card {
+  background: var(--bg-paper-alt);
+  border: var(--border-heavy) solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+}
+
+.chat-preview-body {
+  padding: 20px;
+  background: var(--bg-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ═══════════════════ DEDICATED CONTACT PAGE ═══════════════════ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-channel-card {
+  background: var(--bg-paper-alt);
+  border: var(--border-width) solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+  padding: 24px;
+}
+
+.contact-channel-card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.contact-channel-card p {
+  font-size: 0.94rem;
+  margin-bottom: 14px;
+}
+
+.inquiry-card {
+  background: var(--bg-paper-alt);
+  border: var(--border-heavy) solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+  padding: 30px 28px;
+}
+
+.inquiry-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.inquiry-intro {
+  font-size: 0.94rem;
+  margin-bottom: 20px;
+}
+
+.inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  color: var(--ink-navy);
+  background: var(--bg-paper);
+  border: var(--border-width) solid var(--border-ink);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.form-group textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.form-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--ink-navy);
+  flex-shrink: 0;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-feedback {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-teal-ink);
+  min-height: 1.2em;
+}
+
+.form-feedback--error {
+  color: var(--accent-vermilion-ink);
 }
 
 /* ═══════════════════ REDUCED MOTION & A11Y ═══════════════════ */

@@ -10,7 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
   initRetroTerminal();
   initVideoPlayer();
+  ensureMascotWidget();
   initMascotWidget();
+  initStaticInquiryForm();
 });
 
 function prefersReducedMotion() {
@@ -237,6 +239,50 @@ function initVideoPlayer() {
   });
 }
 
+/* ─── Auto-Mount Shared Quill Chatbot Widget Across All Pages ─── */
+function ensureMascotWidget() {
+  if (document.getElementById('mascotWidget')) return;
+  const wrapper = document.createElement('div');
+  wrapper.className = 'mascot-widget';
+  wrapper.id = 'mascotWidget';
+  wrapper.innerHTML = `
+    <div class="mascot-chat" id="mascotChat" hidden aria-live="polite" role="dialog" aria-label="Quill chatbot" tabindex="-1">
+      <div class="mascot-chat-header">
+        <div class="mascot-chat-title">
+          <span class="chat-status-dot" aria-hidden="true"></span>
+          <span>Quill</span>
+        </div>
+        <div class="mascot-header-actions">
+          <button type="button" class="mascot-reset" id="mascotReset" aria-label="Reset Quill chat conversation">Reset Chat</button>
+          <button type="button" class="mascot-close" id="mascotClose" aria-label="Close Quill chatbot">&times;</button>
+        </div>
+      </div>
+      <div class="mascot-messages" id="mascotMessages"></div>
+      <div class="mascot-quick-btns" id="mascotQuickBtns"></div>
+    </div>
+    <div class="mascot-launcher-wrap">
+      <div class="mascot-speech-bubble" id="mascotSpeechBubble" aria-hidden="true">Test my chatbot!</div>
+      <button type="button" class="mascot-trigger" id="mascotTrigger" aria-label="Open Quill, the WebQuill Developers demo chatbot" aria-expanded="false" aria-controls="mascotChat">
+        <svg class="mascot-svg" viewBox="0 0 80 80" width="52" height="52" aria-hidden="true">
+          <path d="M16 42 C16 20, 64 20, 64 42 L66 64 C66 68, 58 70, 40 70 C22 70, 14 68, 14 64 Z" fill="#1F2A44" />
+          <ellipse cx="40" cy="43" rx="18" ry="16" fill="#F4E9D0" stroke="#1F2A44" stroke-width="2.5" />
+          <path d="M21 36 C25 22, 55 22, 59 36 C54 31, 48 34, 43 29 C38 35, 31 31, 21 36 Z" fill="#1F2A44" />
+          <polygon points="52,22 61,16 57,27" fill="#F2B134" stroke="#1F2A44" stroke-width="1.8" />
+          <ellipse cx="33" cy="43" rx="3" ry="4" fill="#1F2A44" />
+          <circle cx="32" cy="41.5" r="1.1" fill="#F4E9D0" />
+          <ellipse cx="47" cy="43" rx="3" ry="4" fill="#1F2A44" />
+          <circle cx="46" cy="41.5" r="1.1" fill="#F4E9D0" />
+          <ellipse cx="27" cy="47" rx="3" ry="1.6" fill="#D64F7A" opacity="0.65" />
+          <ellipse cx="53" cy="47" rx="3" ry="1.6" fill="#D64F7A" opacity="0.65" />
+          <path d="M36 49 Q40 53 44 49" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linecap="round" />
+          <path d="M24 58 Q40 64 56 58 L54 67 Q40 71 26 67 Z" fill="#E4572E" stroke="#1F2A44" stroke-width="2" />
+        </svg>
+      </button>
+    </div>
+  `;
+  document.body.appendChild(wrapper);
+}
+
 /* ─── Live Interactive Chatbot Demo Widget ─── */
 function initMascotWidget() {
   const trigger = document.getElementById('mascotTrigger');
@@ -337,7 +383,7 @@ function initMascotWidget() {
       'We build 3 things for local businesses: (1) Fast Websites, (2) Missed-Call Text-Back Automations, and (3) 24/7 AI Chatbots that answer FAQs and guide customers to book.',
       {
         links: [
-          { label: 'See Portfolio', href: '#portfolio' },
+          { label: 'See Portfolio', href: '/work' },
           {
             label: 'Contact on WhatsApp',
             href: 'https://wa.me/923393006080',
@@ -469,12 +515,12 @@ function initMascotWidget() {
     if (firstBtn) firstBtn.focus();
   });
 
-  if (openFromServiceBtn) {
-    openFromServiceBtn.addEventListener('click', () => {
-      lastOpener = openFromServiceBtn;
+  document.querySelectorAll('#openChatbotFromService, .js-open-chatbot').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      lastOpener = btn;
       setChatOpen(true, false);
     });
-  }
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !chat.hidden) {
@@ -483,4 +529,54 @@ function initMascotWidget() {
   });
 
   resetConversation();
+}
+
+/* ─── Static Contact / Inquiry Composer (Zero Backend) ─── */
+function initStaticInquiryForm() {
+  const form = document.getElementById('inquiryForm');
+  const feedback = document.getElementById('inquiryFeedback');
+  const whatsappBtn = document.getElementById('sendViaWhatsApp');
+  if (!form || !feedback) return;
+
+  function buildMessage() {
+    const name = document.getElementById('inqName').value.trim();
+    const business = document.getElementById('inqBusiness').value.trim();
+    const service = document.getElementById('inqService').value;
+    const note = document.getElementById('inqNote').value.trim();
+    const consent = document.getElementById('inqConsent').checked;
+
+    if (!name || !note) {
+      feedback.textContent = 'Please enter your name and a brief message first.';
+      feedback.classList.add('form-feedback--error');
+      return null;
+    }
+    if (!consent) {
+      feedback.textContent = 'Please check the Privacy Policy consent box before continuing.';
+      feedback.classList.add('form-feedback--error');
+      return null;
+    }
+    feedback.classList.remove('form-feedback--error');
+    const summary = `Hi WebQuill Developers,\n\nName: ${name}\nBusiness Type: ${business || 'Local Business'}\nService Interested In: ${service}\nMessage: ${note}`;
+    return { name, service, summary };
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = buildMessage();
+    if (!data) return;
+    const subject = encodeURIComponent(`WebQuill Inquiry — ${data.service} (${data.name})`);
+    const body = encodeURIComponent(data.summary);
+    feedback.textContent = 'Opening your email app with a pre-filled draft to hello@webquill.xyz...';
+    window.location.href = `mailto:hello@webquill.xyz?subject=${subject}&body=${body}`;
+  });
+
+  if (whatsappBtn) {
+    whatsappBtn.addEventListener('click', () => {
+      const data = buildMessage();
+      if (!data) return;
+      const url = `https://wa.me/923393006080?text=${encodeURIComponent(data.summary)}`;
+      feedback.textContent = 'Opening WhatsApp with your pre-filled inquiry...';
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
 }
