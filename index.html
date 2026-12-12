@@ -18,20 +18,21 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
-    <link rel="shortcut icon" type="image/jpeg" href="assets/logo.jpg" />
-    <link rel="apple-touch-icon" href="assets/logo.jpg" />
+    <link rel="icon" type="image/jpeg" href="/assets/logo.jpg" />
+    <link rel="shortcut icon" type="image/jpeg" href="/assets/logo.jpg" />
+    <link rel="apple-touch-icon" href="/assets/logo.jpg" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Subtle SVG Paper Grain Overlay -->
     <div class="paper-grain" aria-hidden="true"></div>
 
     <!-- ═══════════════════ NAVBAR ═══════════════════ -->
-    <nav class="navbar" id="navbar">
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
       <div class="container nav-container">
         <a href="#" class="nav-logo">
-          <img src="assets/logo.jpg" alt="WebQuill Developers logo" class="logo-img" />
+          <img src="/assets/logo.jpg" alt="WebQuill Developers logo" class="logo-img" width="38" height="38" />
           <span class="logo-text">WebQuill <span class="logo-tld">Developers</span></span>
         </a>
         <ul class="nav-links" id="navLinks">
@@ -42,40 +43,41 @@
           <li><a href="#process">Process</a></li>
           <li><a href="#contact" class="nav-cta">Start a Project</a></li>
         </ul>
-        <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
       </div>
     </nav>
 
+    <main id="main-content">
     <!-- ═══════════════════ HERO ═══════════════════ -->
-    <header class="hero" id="hero">
+    <section class="hero" id="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="ticket-badge reveal">
+          <div class="ticket-badge">
             <span class="badge-dot"></span>
             <span>EST. 2026 &bull; LOCAL BUSINESS WEB &amp; AUTOMATION</span>
           </div>
-          <h1 class="hero-headline reveal">
+          <h1 class="hero-headline">
             Websites &amp; Missed-Call Recovery for
             <span class="text-vermilion">Local Businesses</span>
           </h1>
-          <p class="hero-sub reveal">
+          <p class="hero-sub">
             We craft fast, character-rich websites and instant missed-call
             text-back systems for dental clinics, barbershops, salons, cafes,
             and restaurants—turning every visitor and missed ring into a booked
             customer.
           </p>
-          <div class="hero-ctas reveal">
+          <div class="hero-ctas">
             <a href="#portfolio" class="btn btn-primary">
               <span>Explore 5 Live Sites</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7 17l9.2-9.2M17 17V8H8" />
               </svg>
             </a>
             <a href="#video-demo" class="btn btn-secondary">Watch 50s Video</a>
           </div>
-          <div class="hero-stats reveal">
+          <div class="hero-stats">
             <div class="stat-card">
               <span class="stat-number" data-target="15">0</span><span class="stat-suffix">+</span>
               <span class="stat-label">Websites Built</span>
@@ -96,7 +98,7 @@
         </div>
 
         <!-- Right Column: Retro Typing Terminal + Floating Print Cards -->
-        <div class="hero-visual reveal">
+        <div class="hero-visual">
           <div class="floating-card floating-card--top" aria-hidden="true">
             <span class="fc-dot fc-dot--teal"></span>
             <span class="fc-label">SMS Sent &bull; +1 (555) 019-2834</span>
@@ -131,7 +133,7 @@
           </div>
         </div>
       </div>
-    </header>
+    </section>
 
     <!-- ═══════════════════ 50s MISSED-CALL VIDEO SECTION ═══════════════════ -->
     <section class="video-section section" id="video-demo">
@@ -325,8 +327,9 @@
               <a
                 href="https://yubertijeras-teambarbershop.vercel.app/"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 class="btn btn-primary btn-sm"
+                aria-label="Visit live Concept / Demo site for Yuber Tijeras Team Barbershop (opens in a new tab)"
               >
                 <span>Visit Live Site</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -366,8 +369,9 @@
               <a
                 href="https://fizzahsalon.vercel.app/"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 class="btn btn-primary btn-sm"
+                aria-label="Visit live Concept / Demo site for Fizzah Salon (opens in a new tab)"
               >
                 <span>Visit Live Site</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -407,8 +411,9 @@
               <a
                 href="https://coffeeshop-omega-amber.vercel.app/"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 class="btn btn-primary btn-sm"
+                aria-label="Visit live Concept / Demo site for Coffee Shop (opens in a new tab)"
               >
                 <span>Visit Live Site</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -448,8 +453,9 @@
               <a
                 href="https://cheezarilla.vercel.app/"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 class="btn btn-primary btn-sm"
+                aria-label="Visit live Concept / Demo site for Cheezarilla (opens in a new tab)"
               >
                 <span>Visit Live Site</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -491,8 +497,9 @@
                 <a
                   href="https://gotham-website.vercel.app/"
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                   class="btn btn-primary btn-sm"
+                  aria-label="Visit live Concept / Demo site for Gotham Website (opens in a new tab)"
                 >
                   <span>Visit Live Site</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -782,28 +789,28 @@
             <div class="why-item">
               <span class="why-check" aria-hidden="true">&#10003;</span>
               <div>
-                <h4>Direct Builder Communication</h4>
+                <h3>Direct Builder Communication</h3>
                 <p>Talk directly with the developer building your site and automations—no agency middlemen.</p>
               </div>
             </div>
             <div class="why-item">
               <span class="why-check" aria-hidden="true">&#10003;</span>
               <div>
-                <h4>Built Around Real Bookings</h4>
+                <h3>Built Around Real Bookings</h3>
                 <p>Every layout, SMS reply, and chatbot prompt is focused on getting customers to book or visit.</p>
               </div>
             </div>
             <div class="why-item">
               <span class="why-check" aria-hidden="true">&#10003;</span>
               <div>
-                <h4>Distinctive Vintage Print Craft</h4>
+                <h3>Distinctive Vintage Print Craft</h3>
                 <p>Stand out from generic templates with memorable editorial typography and tactile card design.</p>
               </div>
             </div>
             <div class="why-item">
               <span class="why-check" aria-hidden="true">&#10003;</span>
               <div>
-                <h4>Simple Handoff &amp; Support</h4>
+                <h3>Simple Handoff &amp; Support</h3>
                 <p>Clear walkthroughs, clean source files, and quick WhatsApp or email support when you need edits.</p>
               </div>
             </div>
@@ -873,7 +880,7 @@
           <div class="contact-ctas">
             <a href="mailto:hello@webquill.xyz" class="btn btn-primary btn-lg">
               <span>Email hello@webquill.xyz</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
               </svg>
@@ -881,67 +888,75 @@
             <a
               href="https://wa.me/923393006080"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               class="btn btn-teal btn-lg"
             >
-              Chat on WhatsApp
+              Chat on WhatsApp (+92 339 300 6080)
             </a>
           </div>
+          <p class="contact-privacy-note">
+            <strong>Privacy-First Contact:</strong> Just share your name, preferred contact method, and a brief note about your business—no extra forms or tracking required. By contacting us, you acknowledge our
+            <a href="privacy.html" class="faq-link">Privacy Policy</a> and
+            <a href="terms.html" class="faq-link">Terms &amp; Refund Policy</a>.
+          </p>
         </div>
       </div>
     </section>
+    </main>
 
     <!-- ═══════════════════ FOOTER ═══════════════════ -->
-    <footer class="footer">
+    <footer class="footer" aria-label="Site footer">
       <div class="container footer-container">
         <div class="footer-left">
           <a href="#" class="nav-logo nav-logo--footer">
-            <img src="assets/logo.jpg" alt="WebQuill Developers logo" class="logo-img" />
+            <img src="/assets/logo.jpg" alt="WebQuill Developers logo" class="logo-img" width="38" height="38" />
             <span class="logo-text">WebQuill <span class="logo-tld">Developers</span></span>
           </a>
           <p>
-            WebQuill Developers — vintage warmth, modern speed, and missed-call
-            automation for local businesses.
+            WebQuill Developers — websites, missed-call automation, and AI
+            chatbots for local businesses. Remote service studio serving local
+            clients worldwide.
           </p>
         </div>
         <div class="footer-links">
-          <h4>Explore</h4>
+          <h2>Explore</h2>
           <a href="#video-demo">50s Video</a>
           <a href="#portfolio">Live Sites</a>
           <a href="#automation">Automation</a>
           <a href="#services">Services</a>
+          <a href="#faq">FAQ</a>
         </div>
         <div class="footer-links">
-          <h4>Live Demos</h4>
-          <a href="https://yubertijeras-teambarbershop.vercel.app/" target="_blank" rel="noopener">Yuber Barbershop</a>
-          <a href="https://fizzahsalon.vercel.app/" target="_blank" rel="noopener">Fizzah Salon</a>
-          <a href="https://coffeeshop-omega-amber.vercel.app/" target="_blank" rel="noopener">Coffee Shop</a>
-          <a href="https://cheezarilla.vercel.app/" target="_blank" rel="noopener">Cheezarilla</a>
+          <h2>Legal</h2>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="privacy.html#cookies">Cookie Policy</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="terms.html#refunds">Refund Policy</a>
         </div>
         <div class="footer-links">
-          <h4>Connect</h4>
-          <a href="https://www.instagram.com/webquill.dev?igsh=MWV1c3JmaXQwYXc0cw==" target="_blank" rel="noopener">Instagram</a>
+          <h2>Business Contact</h2>
           <a href="mailto:hello@webquill.xyz">hello@webquill.xyz</a>
-          <a href="https://wa.me/923393006080" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://wa.me/923393006080" target="_blank" rel="noopener noreferrer">WhatsApp: +92 339 300 6080</a>
+          <a href="https://www.instagram.com/webquill.dev" target="_blank" rel="noopener noreferrer">Instagram (@webquill.dev)</a>
         </div>
       </div>
       <div class="container footer-bottom">
-        <p>&copy; 2026 WebQuill Developers. All rights reserved.</p>
-        <p>Crafted in vintage ink &amp; cream.</p>
+        <p>&copy; 2026 WebQuill Developers (webquill.xyz). All rights reserved.</p>
+        <p>100% static showcase &bull; Zero tracking cookies.</p>
       </div>
     </footer>
 
     <!-- ═══════════════════ LIVE INTERACTIVE CHATBOT DEMO WIDGET ═══════════════════ -->
     <div class="mascot-widget" id="mascotWidget">
-      <div class="mascot-chat" id="mascotChat" hidden aria-live="polite" role="dialog" aria-label="Quill chatbot">
+      <div class="mascot-chat" id="mascotChat" hidden aria-live="polite" role="dialog" aria-label="Quill chatbot" tabindex="-1">
         <div class="mascot-chat-header">
           <div class="mascot-chat-title">
             <span class="chat-status-dot" aria-hidden="true"></span>
             <span>Quill</span>
           </div>
           <div class="mascot-header-actions">
-            <button type="button" class="mascot-reset" id="mascotReset" aria-label="Reset chat">Reset Chat</button>
-            <button type="button" class="mascot-close" id="mascotClose" aria-label="Close chatbot">&times;</button>
+            <button type="button" class="mascot-reset" id="mascotReset" aria-label="Reset Quill chat conversation">Reset Chat</button>
+            <button type="button" class="mascot-close" id="mascotClose" aria-label="Close Quill chatbot">&times;</button>
           </div>
         </div>
         <div class="mascot-messages" id="mascotMessages"></div>
@@ -949,13 +964,14 @@
       </div>
 
       <div class="mascot-launcher-wrap">
-        <div class="mascot-speech-bubble" id="mascotSpeechBubble">Test my chatbot!</div>
+        <div class="mascot-speech-bubble" id="mascotSpeechBubble" aria-hidden="true">Test my chatbot!</div>
         <button
           type="button"
           class="mascot-trigger"
           id="mascotTrigger"
-          aria-label="Open WebQuill demo chatbot"
+          aria-label="Open Quill, the WebQuill Developers demo chatbot"
           aria-expanded="false"
+          aria-controls="mascotChat"
         >
           <!-- Original WebQuill Anime Mascot SVG -->
           <svg class="mascot-svg" viewBox="0 0 80 80" width="52" height="52" aria-hidden="true">

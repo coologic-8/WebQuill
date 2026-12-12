@@ -40,6 +40,14 @@ function initHamburger() {
   const navLinks = document.getElementById('navLinks');
   if (!hamburger || !navLinks) return;
 
+  function closeMenu(returnFocus) {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    if (returnFocus) hamburger.focus();
+  }
+
   hamburger.addEventListener('click', () => {
     const isOpen = navLinks.classList.toggle('open');
     hamburger.classList.toggle('active', isOpen);
@@ -48,12 +56,13 @@ function initHamburger() {
   });
 
   navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('active');
-      navLinks.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    });
+    link.addEventListener('click', () => closeMenu(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+      closeMenu(true);
+    }
   });
 }
 
@@ -217,6 +226,7 @@ function initVideoPlayer() {
 
   playBtn.addEventListener('click', () => {
     playBtn.classList.add('is-hidden');
+    video.focus();
     video.play().catch(() => {
       playBtn.classList.remove('is-hidden');
     });
@@ -276,7 +286,7 @@ function initMascotWidget() {
         a.className = `mascot-link-btn${item.teal ? ' mascot-link-btn--teal' : ''}`;
         if (item.external) {
           a.target = '_blank';
-          a.rel = 'noopener';
+          a.rel = 'noopener noreferrer';
         }
         linkRow.appendChild(a);
       });
@@ -428,31 +438,49 @@ function initMascotWidget() {
     showMainMenu();
   }
 
-  function setChatOpen(open) {
+  let lastOpener = trigger;
+
+  function setChatOpen(open, returnFocus = false) {
     chat.hidden = !open;
     trigger.setAttribute('aria-expanded', String(open));
     if (speechBubble) {
       speechBubble.hidden = open;
     }
+    if (open) {
+      const firstBtn = quickBtnsEl.querySelector('button');
+      (firstBtn || closeBtn).focus();
+    } else if (returnFocus && lastOpener) {
+      lastOpener.focus();
+    }
   }
 
   trigger.addEventListener('click', () => {
-    setChatOpen(chat.hidden);
+    lastOpener = trigger;
+    setChatOpen(chat.hidden, !chat.hidden);
   });
 
   closeBtn.addEventListener('click', () => {
-    setChatOpen(false);
+    setChatOpen(false, true);
   });
 
   resetBtn.addEventListener('click', () => {
     resetConversation();
+    const firstBtn = quickBtnsEl.querySelector('button');
+    if (firstBtn) firstBtn.focus();
   });
 
   if (openFromServiceBtn) {
     openFromServiceBtn.addEventListener('click', () => {
-      setChatOpen(true);
+      lastOpener = openFromServiceBtn;
+      setChatOpen(true, false);
     });
   }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !chat.hidden) {
+      setChatOpen(false, true);
+    }
+  });
 
   resetConversation();
 }
